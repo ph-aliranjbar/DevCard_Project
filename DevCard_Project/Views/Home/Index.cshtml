@@ -1,0 +1,14 @@
+﻿@model TopSection
+@{
+    ViewData["Title"] = "صفحه اصلی";
+}
+
+@await Html.PartialAsync("_TopSection" , Model)
+
+@await Component.InvokeAsync("Projects")
+
+<div class="container">
+	<hr>
+</div>
+
+@await Component.InvokeAsync("LatestArticles")
