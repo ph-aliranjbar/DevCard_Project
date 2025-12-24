@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DevCard_Project.Models;
+using Microsoft.AspNetCore.Mvc;
 using System.Net.Mime;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace DevCard_Project.Controllers;
 
@@ -37,11 +40,37 @@ public class TestController : Controller
     //    return new EmptyResult();
     //}
 
-    public FileResult Index()
-    {
-        var file = System.IO.File.ReadAllBytes("wwwroot/Test.txt");
-        const string fileName = "TetFile.txt";
-        return File(file, MediaTypeNames.Text.Plain, fileName);
-    }
+    //public FileResult Index()
+    //{
+    //    var file = System.IO.File.ReadAllBytes("wwwroot/Test.txt");
+    //    const string fileName = "TetFile.txt";
+    //    return File(file, MediaTypeNames.Text.Plain, fileName);
+    //}
 
+    //public JsonResult Index()
+    //{
+    //    return Json(new { id = 1, name = "Ali Ranjbar", age = 35 });
+    //}
+
+    //public JsonResult Index()
+    //{
+    //    var file = System.IO.File.ReadAllText("wwwroot/product.json");
+    //    var json = JsonSerializer.Deserialize<List<Product>>(file, 
+    //        options: new JsonSerializerOptions { PropertyNameCaseInsensitive=true});
+
+    //    return Json(json);
+    //}
+
+    //public JsonResult Index()
+    //{
+    //    var file = System.IO.File.ReadAllText("wwwroot/product.json");
+    //    var json = JsonSerializer.Deserialize<List<Product>>(file);
+
+    //    return Json(json);
+    //}
+
+    public ContentResult Index()
+    {
+        return Content("alert('Hello World')");
+    }
 }
