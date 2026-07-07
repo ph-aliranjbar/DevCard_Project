@@ -80,8 +80,23 @@ public class TestController : Controller
     //    return RedirectToAction("ContactUs","Home");
     //}
 
-    public RedirectResult Index()
+    //public RedirectResult Index()
+    //{
+    //    return Redirect("https://programmershouse.ir/");
+    //}
+
+    //public StatusCodeResult Index()
+    //{
+    //    return new OkResult();
+    //}
+
+    public IActionResult Index()
     {
-        return Redirect("https://programmershouse.ir/");
+        if (!User.Identity.IsAuthenticated)
+        {
+            return new StatusCodeResult(401);
+        }
+
+        return RedirectToAction("ContactUs" , "Home");
     }
 }
