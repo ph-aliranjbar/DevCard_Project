@@ -69,8 +69,19 @@ public class TestController : Controller
     //    return Json(json);
     //}
 
-    public ContentResult Index()
+    //public ContentResult Index()
+    //{
+    //    return Content("alert('Hello World')");
+    //}
+
+    //public RedirectToActionResult Index()
+    //{
+    //    //عملیات دیلیت کردن
+    //    return RedirectToAction("ContactUs","Home");
+    //}
+
+    public RedirectResult Index()
     {
-        return Content("alert('Hello World')");
+        return Redirect("https://programmershouse.ir/");
     }
 }
