@@ -1,4 +1,6 @@
-﻿using System.ComponentModel;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace DevCard_Project.Models;
@@ -17,8 +19,13 @@ public class ContactUs
     public string Email { get; set; }
 
     [DisplayName("سرویس")]
-    public string Service { get; set; }
+    [Required(ErrorMessage = "لطفاً سرویس مورد نظر را انتخاب نمائید")]
+    [Range(1,int.MaxValue)]
+    public int Service { get; set; }
 
     [DisplayName("پیغام")]
     public string Message { get; set; }
+
+    [ValidateNever]
+    public SelectList Services { get; set; }
 }
