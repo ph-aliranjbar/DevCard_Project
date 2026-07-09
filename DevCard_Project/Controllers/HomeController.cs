@@ -17,7 +17,8 @@ namespace DevCard_Project.Controllers
         [HttpGet]
         public IActionResult ContactUs()
         {
-            return View();
+            var contactUs = new ContactUs();
+            return View(contactUs);
         }
 
         [HttpPost]
