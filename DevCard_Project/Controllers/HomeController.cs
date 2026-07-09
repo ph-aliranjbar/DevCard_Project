@@ -14,9 +14,19 @@ namespace DevCard_Project.Controllers
             return View(topSection);
         }
 
+        [HttpGet]
         public IActionResult ContactUs()
         {
             return View();
+        }
+
+        [HttpPost]
+        public IActionResult ContactUs(ContactUs form)
+        {
+            var name = form.Name;
+            //ذخیره در دیتابیس
+
+            return RedirectToAction("Index");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
