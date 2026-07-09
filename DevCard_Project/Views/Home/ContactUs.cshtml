@@ -55,6 +55,22 @@
 </section>
 <section class="contact-section px-3 py-5 p-md-5">
     <div class="container">
+
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Success))
+        {
+            <div class="alert-success p-2 text-center">
+                <p>@ViewBag.Success</p>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Error))
+        {
+            <div class="alert-danger p-2 text-center">
+                <p>@ViewBag.Error</p>
+            </div>
+        }
+
+
         <form id="contact-form" class="contact-form col-lg-8 mx-lg-auto" method="post" asp-action="ContactUs">
             <h3 class="text-center mb-3">در دسترس باشید!</h3>
             <div class="form-row">
@@ -69,7 +85,7 @@
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
                 <div class="form-group col-12">
-                    <select id="services" class="custom-select" asp-for="Name">
+                    <select class="custom-select" asp-for="Service">
                         <option selected>سرویس مورد نظر خود را انتخاب کنید...</option>
                         <option value="basic">نقره ای</option>
                         <option value="standard">طلایی</option>

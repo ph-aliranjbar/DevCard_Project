@@ -24,10 +24,15 @@ namespace DevCard_Project.Controllers
         [HttpPost]
         public IActionResult ContactUs(ContactUs form)
         {
-            var name = form.Name;
-            //ذخیره در دیتابیس
+            if (ModelState.IsValid)
+            {
+                ViewBag.Success = "پیغام شما با موفقیت ارسال شد . با تشکر از شما";
+                ModelState.Clear();
+                return View();
+            }
 
-            return RedirectToAction("Index");
+            ViewBag.Error = "اطلاعات شما کامل نمی باشد لطفاً مقادیر خواسته شده شده را به درستی پر نمیائید";
+            return View(form);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
