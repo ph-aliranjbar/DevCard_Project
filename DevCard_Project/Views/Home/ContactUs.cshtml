@@ -1,6 +1,7 @@
 ﻿@model ContactUs
 @{
     ViewData["Title"] = "تماس با ما";
+    // Layout = "_Layout";
 }
 
 <section class="cta-section theme-bg-light py-5">
@@ -70,8 +71,9 @@
             </div>
         }
 
+        <a asp-controller="Home" asp-action="Index">صفحه اصلی</a>
 
-        <form id="contact-form" class="contact-form col-lg-8 mx-lg-auto" method="post" asp-action="ContactUs">
+        <form id="contact-form" class="contact-form col-lg-8 mx-lg-auto" method="post" asp-controller="Home" asp-action="ContactUs">
             <h3 class="text-center mb-3">در دسترس باشید!</h3>
             <div class="form-row">
                 <div class="form-group col-md-6">
